@@ -3,12 +3,19 @@
 #include <vector>
 #include <string>
 
-#include "../slotinfo/slotinfo.h"
+#include "../slot/slot.h"
 
 class Component{
-    std::vector<std::string> connectedSlots;
+    
+    std::string data;
+    
     public:
-    std::string name;
-    Component(std::string n) : name(n) {}
+    std::vector<std::string> connectedSlots;
+    Component() {data = "empty";}
+
     int connectSlot(std::string ID);
+    int disconnectSlot(std::string ID);
+    std::string queryData();
+    int updateData(std::string newData);
+
 };

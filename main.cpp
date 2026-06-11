@@ -2,16 +2,37 @@
 #include <string>
 
 #include "breadboard/breadboard.h"
-#include "components/components.h"
+//#include "components/components.h"
+#include "fileinteract/fileinteract.h"
 
-// reorganiser le dossier
-// apprendre sur dereferencing
-// apprendre sur le heap et le stack
-// apprendre sur les vtable et dynamic_cast
-// apprendre sur les shared pointers
+// loader la file
 
-int main(){
-    
+int main(int argc, char* argv[]){
+
+    std::string command = argv[1];
+
+    if (argc>2){
+        std::cerr<<"Utilisation incorrect | exemples :\n\tBB nouveau (pour creer un nouveau fichier)\n\tBB *dir (pour ouvrir un fichier existant)"<<std::endl;
+    }else if (command == "nouveau"){
+
+        std::string userIN;
+
+        std::cout<<"Veuillez nommer votre projet (ne pas oublier .txt) : \n";
+        std::getline(std::cin, userIN);
+
+        newProject(userIN);
+    } else {
+        
+        std::cout<<"loading project\n";
+        BreadBoard Current(command);
+        Current.loadFile();
+        std::cout<<"done!\n";
+
+        //std::cout<<Current.querySlot("60a")<<std::endl;
+       // std::cout<<Current.querySlot("up7")<<std::endl;
+
+    }
+    /*
     BreadBoard BB;
 
     std::string ID = "a3";
@@ -28,6 +49,8 @@ int main(){
     BB.removeSlot(ID);
     BB.removeSlot(ID2);
 
+    
+    */
     return 0;
 }
 

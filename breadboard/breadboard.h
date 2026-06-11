@@ -1,23 +1,32 @@
 #pragma once
 
+#include <iterator>
 #include <map>
 #include <string>
-#include <filesystem>
 
-#include "../slotinfo/slotinfo.h"
+#include "../slot/slot.h"
 #include "../components/components.h"
 
 class BreadBoard{
 
     std::map<std::string, Slot> SlotTable;
+    std::map<std::string, Component> ComponentTable;
+    std::string filePath;
 
 public:
 
-    BreadBoard updateFile(std::filesystem::path filePath);
+    BreadBoard(std::string f) : filePath(f) {}
 
-    // ici on passe une reference du ID pour pouvoir utiliser le polymorphisme du ID|SourceID et retourner leurs fonctions individuelles
-    int updateSlot(std::string ID, std::string data);
+    //ComponentManagement
+    int updateComponent(std::string name, std::string data);
+    int removeComponent(std::string name);
+    std::string queryComponent(std::string name);
+
+    int unlinkCS(std::string C, std::string ID);
+    int linkCS(std::string C, std::string ID);
+
+    //SlotManagement
+    int updateSlot(std::string ID, std::string newData);
     int removeSlot(std::string ID);
-    int linkCS(Component C, std::string ID);
     std::string querySlot(std::string ID);
 };

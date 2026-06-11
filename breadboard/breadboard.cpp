@@ -1,17 +1,51 @@
 #include "breadboard.h"
+#include <string>
 
 
-int BreadBoard::updateSlot(std::string ID, std::string data){
-    SlotTable[ID].addData(data);
+    //ComponentManagement
+
+int BreadBoard::updateComponent(std::string name, std::string newData){
+    ComponentTable[name].updateData(newData);
+    return 0;
+}
+
+int BreadBoard::removeComponent(std::string name){
+    for (auto slot : ComponentTable[name].connectedSlots){
+        SlotTable[slot].disconnectComponent(name);
+    }
+    ComponentTable.erase(name);
+    return 0;
+}
+
+std::string BreadBoard::queryComponent(std::string name){
+    return name + " :\n" + ComponentTable[name].queryData();
+}
+
+    // LinkManagement
+
+int BreadBoard::unlinkCS(std::string C, std::string ID){
+    ComponentTable[C].disconnectSlot(ID);
+    SlotTable[ID].disconnectComponent(C);
+    return 0;
+}
+
+int BreadBoard::linkCS(std::string C, std::string ID){
+    SlotTable[ID].connectComponent(C);
+    ComponentTable[C].connectSlot(ID);
+    return 0;
+}
+
+    //SlotManagement
+
+int BreadBoard::updateSlot(std::string ID, std::string newData){
+    SlotTable[ID].updateData(newData);
     return 0;
 }
 int BreadBoard::removeSlot(std::string ID){
+    for (auto C : SlotTable[ID].connectedComponents){
+        ComponentTable[C].disconnectSlot(ID);
+    }
     SlotTable.erase(ID);
-    return 0;
-}
-int BreadBoard::linkCS(Component C, std::string ID){
-    SlotTable[ID].ConnectComponent(C.name);
-    C.connectSlot(ID);
     return 0;
 }
 std::string BreadBoard::querySlot(std::string ID){
