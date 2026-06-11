@@ -1,14 +1,17 @@
-#include <cctype>
 #include <cstdlib>
 #include <iostream>
 #include <sstream>
 #include <string>
 
 #include "breadboard/breadboard.h"
-//#include "components/components.h"
 #include "fileinteract/fileinteract.h"
 
-// loader la file
+const std::string RESET = "\033[0m";
+const std::string YELLOWBG = "\033[1;38;2;0;0;0;43m";
+const std::string CYANPOP = "\033[1;36;40m";
+const std::string BRIGHTGREEN = "\033[1;32;40m";
+const std::string RED = "\033[1;31;40m";
+const std::string PURPLEHAZE = "\033[1;35;40m";
 
 int main(int argc, char* argv[]){
 
@@ -69,13 +72,13 @@ int main(int argc, char* argv[]){
                 if (type=="-C" || type == "-c"){
                     std::string CN;
                     ss>>CN;
-                    std::cout<<"RESULTS = "<<current.queryComponent(CN)<<"\n";
+                    std::cout<<PURPLEHAZE<<"RESULTS = "<<current.queryComponent(CN)<<"\n"<<RESET;
                 } else if (type == "-S" || type == "-s") {
                     std::string SN;
                     ss>>SN;
-                    std::cout<<"RESULTS = "<<current.querySlot(SN)<<"\n";
+                    std::cout<<PURPLEHAZE<<"RESULTS = "<<current.querySlot(SN)<<"\n"<<RESET;
                 } else {
-                    std::cout<<"Structure incorrect de la commande. EXAMPLE : qry type ID. type(-c, composante, -s, slot) \n";
+                    std::cout<<RED<<"Structure incorrect de la commande. EXAMPLE : qry type ID. type(-c, composante, -s, slot) \n"<<RESET;
                 }
             } else if (keyWord== "Upt" || keyWord == "upt"){
                 std::string type;
@@ -101,7 +104,7 @@ int main(int argc, char* argv[]){
                         }
                         current.updateSlot(SN, newData);
                 } else {
-                    std::cout<<"Structure incorrect de la commande. EXAMPLE : upt type ID nvInfo. type(-c, composante, -s, slot) \n";
+                    std::cout<<RED<<"Structure incorrect de la commande. EXAMPLE : upt type ID nvInfo. type(-c, composante, -s, slot) \n"<<RESET;
                 }
             } else if (keyWord == "rm" || keyWord == "Rm"){
                 std::string CN;
@@ -115,11 +118,12 @@ int main(int argc, char* argv[]){
                 }
                 updateFile(current, path);
             }
-            std::cout<<command<<std::endl;
+            std::cout<<YELLOWBG<<"\t\t\t\t\t"<<command<<RESET<<std::endl;
             for (auto components : current.ComponentTable){
-                std::cout<<"\t"<<components.first<<" : "<<current.ComponentTable[components.first].queryData()<<"\n";
+                std::cout<<BRIGHTGREEN<<"\t"<<components.first<<" : "<<current.ComponentTable[components.first].queryData()<<RESET<<"\n";
             }
-            std::cout<<"\033[1;38;2;0;0;0;48;2;120;125;0m| (Sv: Sauvegarder) | (Quit : Quitter) | (Nv : Nouvelle Composante) | (Link : Lier Composante & branchement) |\n| (Upt : Changer l'info d'un branchement & composante) | (Qry : Lire info) | (Rm : enlever composante) |\033[0m\033[1;36;40m@UserIn: \033[0m";
+            std::cout<<std::endl;
+            std::cout<<YELLOWBG<<"| (Sv: Sauvegarder) | (Quit : Quitter) | (Nv : Nouvelle Composante) | (Link : Lier Composante & branchement) |\n| (Upt : Changer l'info d'un branchement & composante) | (Qry : Lire info) | (Rm : enlever composante) |"<<RESET<<CYANPOP<<"@UserIn: "<<BRIGHTGREEN;
         }
     }
 

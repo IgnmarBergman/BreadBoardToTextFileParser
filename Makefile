@@ -1,5 +1,5 @@
 output: main.o breadboard.o components.o slot.o fileinteract.o
-	g++ main.o breadboard.o components.o slot.o fileinteract.o -o MAIN
+	g++ main.o breadboard.o components.o slot.o fileinteract.o -o BB
 	rm -r main.o components.o breadboard.o slot.o fileinteract.o
 
 main.o: main.cpp
@@ -18,4 +18,4 @@ fileinteract.o: fileinteract/fileinteract.h fileinteract/fileinteract.cpp
 	g++ -c fileinteract/fileinteract.cpp
 
 clean:
-	rm -r MAIN breadboard.o components.o fileinteract.o slot.o main.o
+	rm -r BB breadboard.o components.o fileinteract.o slot.o main.o
