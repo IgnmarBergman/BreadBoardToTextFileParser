@@ -13,11 +13,7 @@ int Component::disconnectSlot(std::string ID){
 }
 
 std::string Component::queryData(){
-    std::string CC = "\nConnected Slots :";
-    for (auto current : connectedSlots) {
-        CC = CC + "\n\t" + current;
-    }
-    return data + CC + "\n";
+    return data;
 }
 
 int Component::updateData(std::string newData){

@@ -11,14 +11,18 @@ int BreadBoard::updateComponent(std::string name, std::string newData){
 
 int BreadBoard::removeComponent(std::string name){
     for (auto slot : ComponentTable[name].connectedSlots){
-        SlotTable[slot].disconnectComponent(name);
+        SlotTable.erase(slot);
     }
     ComponentTable.erase(name);
     return 0;
 }
 
 std::string BreadBoard::queryComponent(std::string name){
-    return name + " :\n" + ComponentTable[name].queryData();
+    std::string ConnectedIDS;
+    for (auto slot : ComponentTable[name].connectedSlots){
+        ConnectedIDS = ConnectedIDS + "{" + slot + "\"" + SlotTable[slot].returnData() + "\"} ";
+    }
+    return name + " | " + ComponentTable[name].queryData() + " | " + ConnectedIDS;
 }
 
     // LinkManagement
@@ -26,6 +30,7 @@ std::string BreadBoard::queryComponent(std::string name){
 int BreadBoard::unlinkCS(std::string C, std::string ID){
     ComponentTable[C].disconnectSlot(ID);
     SlotTable[ID].disconnectComponent(C);
+    SlotTable.erase(ID);
     return 0;
 }
 
@@ -49,5 +54,5 @@ int BreadBoard::removeSlot(std::string ID){
     return 0;
 }
 std::string BreadBoard::querySlot(std::string ID){
-    return ID + " :\n" + SlotTable[ID].returnData();
+    return ID + " : " + SlotTable[ID].returnData();
 }

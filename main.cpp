@@ -1,4 +1,7 @@
+#include <cctype>
+#include <cstdlib>
 #include <iostream>
+#include <sstream>
 #include <string>
 
 #include "breadboard/breadboard.h"
@@ -22,35 +25,104 @@ int main(int argc, char* argv[]){
 
         newProject(userIN);
     } else {
-        
-        std::cout<<"loading project\n";
-        BreadBoard Current(command);
-        Current.loadFile();
-        std::cout<<"done!\n";
 
-        //std::cout<<Current.querySlot("60a")<<std::endl;
-       // std::cout<<Current.querySlot("up7")<<std::endl;
+ 
+        BreadBoard current;
+        if (loadFile(current, command)){
+            std::cerr<<"Erreur de lecture de fichier\n";
+        }
 
+        std::cout<<"Appuyer sur enter pour demarrer le programme\n";
+        std::string line;
+        while (std::getline(std::cin, line)){
+            if (line == "quit" || line == "Quit"){
+                break;
+            }
+
+            std::system("clear");
+            std::stringstream ss(line);
+            std::string keyWord;
+            ss>>keyWord;
+            if (keyWord == "Nv" || keyWord == "nv"){
+                std::string NCN;
+                std::string newData;
+                ss>>NCN;
+                while (!ss.eof()){
+                    std::string word;
+                    ss>>word;
+                    newData += word + " ";
+                }
+                current.updateComponent(NCN,newData);
+            } else if (keyWord == "Rm" || keyWord == "rm"){
+                std::string CN;
+                ss>>CN;
+                current.removeComponent(CN);
+            } else if (keyWord == "Link" || keyWord == "link"){
+                std::string CN;
+                std::string SN;
+                ss>>CN;
+                ss>>SN;
+                current.linkCS(CN, SN);
+            } else if (keyWord == "Qry" || keyWord == "qry"){
+                std::string type;
+                ss>>type;
+                if (type=="-C" || type == "-c"){
+                    std::string CN;
+                    ss>>CN;
+                    std::cout<<"RESULTS = "<<current.queryComponent(CN)<<"\n";
+                } else if (type == "-S" || type == "-s") {
+                    std::string SN;
+                    ss>>SN;
+                    std::cout<<"RESULTS = "<<current.querySlot(SN)<<"\n";
+                } else {
+                    std::cout<<"Structure incorrect de la commande. EXAMPLE : qry type ID. type(-c, composante, -s, slot) \n";
+                }
+            } else if (keyWord== "Upt" || keyWord == "upt"){
+                std::string type;
+                ss>>type;
+                if (type=="-C" || type == "-c"){
+                    std::string CN;
+                    ss>>CN;
+                    std::string newData;
+                    while (!ss.eof()){
+                        std::string wordbuffer;
+                        ss>>wordbuffer;
+                        newData += wordbuffer + " ";
+                    }
+                    current.updateComponent(CN, newData);
+                } else if (type == "-S" || type == "-s") {
+                        std::string SN;
+                        ss>>SN;
+                        std::string newData;
+                        while (!ss.eof()){
+                            std::string wordbuffer;
+                            ss>>wordbuffer;
+                            newData += wordbuffer + " ";
+                        }
+                        current.updateSlot(SN, newData);
+                } else {
+                    std::cout<<"Structure incorrect de la commande. EXAMPLE : upt type ID nvInfo. type(-c, composante, -s, slot) \n";
+                }
+            } else if (keyWord == "rm" || keyWord == "Rm"){
+                std::string CN;
+                ss>>CN;
+                current.removeComponent(CN);
+            } else if (keyWord == "Sv" || keyWord == "sv"){
+                std::string path;
+                ss>>path;
+                if (path.empty()){
+                    std::cout<<"svp specifier le chemin du fichier.txt\n";
+                }
+                updateFile(current, path);
+            }
+            std::cout<<command<<std::endl;
+            for (auto components : current.ComponentTable){
+                std::cout<<"\t"<<components.first<<" : "<<current.ComponentTable[components.first].queryData()<<"\n";
+            }
+            std::cout<<"\033[1;38;2;0;0;0;48;2;120;125;0m| (Sv: Sauvegarder) | (Quit : Quitter) | (Nv : Nouvelle Composante) | (Link : Lier Composante & branchement) |\n| (Upt : Changer l'info d'un branchement & composante) | (Qry : Lire info) | (Rm : enlever composante) |\033[0m\033[1;36;40m@UserIn: \033[0m";
+        }
     }
-    /*
-    BreadBoard BB;
 
-    std::string ID = "a3";
-    std::string ID2 = "u7p";
-
-    Component R1("R1");
-
-    BB.updateSlot(ID, "proprietees du slot\n");
-    BB.updateSlot(ID2, "proprietees du sourceslot\n");
-    BB.linkCS(R1, ID);
-    BB.linkCS(R1, ID2);
-    std::cout<<BB.querySlot(ID)<<std::endl;
-    std::cout<<BB.querySlot(ID2)<<std::endl;
-    BB.removeSlot(ID);
-    BB.removeSlot(ID2);
-
-    
-    */
     return 0;
 }
 

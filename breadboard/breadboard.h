@@ -10,12 +10,11 @@
 class BreadBoard{
 
     std::map<std::string, Slot> SlotTable;
-    std::map<std::string, Component> ComponentTable;
-    std::string filePath;
 
 public:
-
-    BreadBoard(std::string f) : filePath(f) {}
+    std::map<std::string, Component> ComponentTable;
+    std::string data;
+    BreadBoard() {data = "";}
 
     //ComponentManagement
     int updateComponent(std::string name, std::string data);

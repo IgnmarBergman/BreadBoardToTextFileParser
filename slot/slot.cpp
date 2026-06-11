@@ -5,11 +5,7 @@
 
 // Slot class
 std::string Slot::returnData(){
-    std::string CC = "\nConnected Components :";
-    for (auto current : connectedComponents) {
-        CC = CC + "\n\t" + current;
-    }
-    return data + CC + "\n";
+    return data;
 }
 
 int Slot::updateData(std::string newData){
